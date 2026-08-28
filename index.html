@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundashon Kultural Bandabou — Coming Soon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #F5EDD6;
+      background: #0D2B3E;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient horizon backdrop */
+    .horizon {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .horizon svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .emblem {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #C9A84C;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #0D2B3E;
+      letter-spacing: 0.3px;
+      margin-bottom: 28px;
+      animation: riseIn 0.8s ease-out;
+    }
+
+    .org-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-bottom: 8px;
+      animation: riseIn 0.8s ease-out 0.1s both;
+    }
+
+    .org-subtitle {
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #8FA9B8;
+      margin-bottom: 40px;
+      animation: riseIn 0.8s ease-out 0.15s both;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: clamp(2.4rem, 6vw, 3.6rem);
+      line-height: 1.15;
+      color: #F5EDD6;
+      margin-bottom: 20px;
+      animation: riseIn 0.8s ease-out 0.2s both;
+    }
+
+    h1 span {
+      color: #E8714A;
+      font-style: italic;
+    }
+
+    .tagline {
+      font-size: 17px;
+      font-weight: 300;
+      color: #B8C8D4;
+      line-height: 1.7;
+      max-width: 480px;
+      margin-bottom: 44px;
+      animation: riseIn 0.8s ease-out 0.3s both;
+    }
+
+    .divider {
+      width: 56px;
+      height: 2px;
+      background: #E8714A;
+      margin-bottom: 44px;
+      animation: riseIn 0.8s ease-out 0.4s both;
+    }
+
+    .hub-note {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 28px;
+      border: 1px solid rgba(201, 168, 76, 0.35);
+      border-radius: 999px;
+      background: rgba(201, 168, 76, 0.06);
+      animation: riseIn 0.8s ease-out 0.5s both;
+    }
+
+    .hub-icon {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: rgba(201, 168, 76, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hub-icon svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .hub-text {
+      font-size: 13.5px;
+      color: #D9C9A0;
+      text-align: left;
+      line-height: 1.5;
+    }
+
+    .footer-note {
+      margin-top: 56px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: #5C7588;
+      animation: riseIn 0.8s ease-out 0.6s both;
+    }
+
+    .event-flyer {
+      margin-top: 44px;
+      animation: riseIn 0.8s ease-out 0.55s both;
+      width: 100%;
+      max-width: 380px;
+    }
+
+    .event-flyer-label {
+      font-size: 11px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #C9A84C;
+      margin-bottom: 14px;
+      font-weight: 500;
+    }
+
+    .event-flyer img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+      display: block;
+    }
+
+    @keyframes riseIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .emblem, .org-name, .org-subtitle, h1, .tagline, .divider, .hub-note, .footer-note {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hub-note {
+        flex-direction: column;
+        text-align: center;
+        border-radius: 20px;
+      }
+      .hub-text { text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="horizon" aria-hidden="true">
+    <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,560 C220,510 380,610 600,545 C820,480 980,580 1200,520 L1200,800 L0,800 Z" fill="#0F3A4D" opacity="0.55"/>
+      <path d="M0,620 C260,580 420,650 640,600 C860,550 1000,630 1200,590 L1200,800 L0,800 Z" fill="#0A6E7C" opacity="0.28"/>
+      <path d="M0,680 C300,650 480,710 700,670 C900,635 1040,690 1200,660 L1200,800 L0,800 Z" fill="#E8714A" opacity="0.10"/>
+    </svg>
+  </div>
+
+  <div class="content">
+    <div class="emblem">FKBB</div>
+    <p class="org-name">Fundashon Kultural Bandabou</p>
+    <p class="org-subtitle">Banda Bou · Curaçao</p>
+
+    <h1>Something is taking<br/><span>root</span></h1>
+
+    <p class="tagline">
+      We are building a new home online for the community, culture, and history of Banda Bou. Thank you for your patience while we bring it to life.
+    </p>
+
+    <div class="divider"></div>
+
+    <div class="hub-note">
+      <div class="hub-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#C9A84C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <circle cx="5" cy="6" r="2"></circle>
+          <circle cx="19" cy="6" r="2"></circle>
+          <circle cx="5" cy="18" r="2"></circle>
+          <circle cx="19" cy="18" r="2"></circle>
+          <line x1="9.8" y1="10.2" x2="6.5" y2="7.5"></line>
+          <line x1="14.2" y1="10.2" x2="17.5" y2="7.5"></line>
+          <line x1="9.8" y1="13.8" x2="6.5" y2="16.5"></line>
+          <line x1="14.2" y1="13.8" x2="17.5" y2="16.5"></line>
+        </svg>
+      </div>
+      <p class="hub-text">More than a single page — fkbb.org will soon connect to other organizations across Banda Bou, all under one shared home.</p>
+    </div>
+
+    <div class="event-flyer">
+      <p class="event-flyer-label">Aktividat ku ta Bin · Upcoming Event</p>
+      <img src="flyer-himno-i-bandera.jpeg" alt="Konmemorashon Dia di Himno i Bandera — 2 di Yüli 2026, 2PM–4PM, Parke Himno i Bandera Rutilio Rudi Rooi, Banda Bou" />
+    </div>
+
+    <p class="footer-note">© 2026 Fundashon Kultural Bandabou</p>
+  </div>
+
+</body>
+</html>

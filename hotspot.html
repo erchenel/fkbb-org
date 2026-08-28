@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melodia di Memoria di Yuyu - Interactive Guide</title>
+    <style>
+        :root {
+            --primary: #0A6E7C;
+            --primary-dark: #1B5E75;
+            --secondary: #C9A84C;
+            --accent: #1B5E75;
+            --light-bg: #F8F6F0;
+            --text-dark: #2C2C2C;
+            --text-light: #555;
+            --border: #E0D5C7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: 'Georgia', 'Garamond', serif;
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0A6E7C 0%, #1B5E75 60%, #C9A84C 100%);
+            color: white;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(27, 94, 117, 0.2);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.3rem;
+        }
+
+        header p {
+            font-size: 0.95rem;
+            opacity: 0.95;
+            font-style: italic;
+        }
+
+        .container {
+            flex: 1;
+            max-width: 600px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem;
+        }
+
+        .language-selector {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .lang-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--border);
+            background: white;
+            color: var(--text-dark);
+            cursor: pointer;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-family: Arial, sans-serif;
+        }
+
+        .lang-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .lang-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .intro-section {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .intro-section h2 {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .intro-section p {
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.8;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .menu-card {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 4px 16px rgba(10, 110, 124, 0.15);
+            border-color: var(--primary);
+        }
+
+        .menu-card-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .menu-card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .menu-card-subtitle {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        #contentView {
+            display: none;
+        }
+
+        #contentView.show {
+            display: block;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .content-section {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .musician-label {
+            display: inline-block;
+            background: var(--accent);
+            color: white;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: 'Courier New', monospace;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .section-category {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: Arial, sans-serif;
+        }
+
+        .section-text {
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        .navigation {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            padding: 0.6rem 1rem;
+            background: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            font-family: Arial, sans-serif;
+        }
+
+        .nav-btn:hover {
+            background: var(--primary);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .back-to-menu {
+            padding: 0.6rem 1rem;
+            background: white;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .back-to-menu:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        footer {
+            background: var(--text-dark);
+            color: white;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.85rem;
+            margin-top: auto;
+        }
+
+        @media (max-width: 480px) {
+            header h1 {
+                font-size: 1.4rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .language-selector {
+                gap: 0.3rem;
+            }
+
+            .lang-btn {
+                padding: 0.5rem 0.9rem;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>🎵 Melodia di Memoria di Yuyu</h1>
+        <p>Melody of Memory of Yuyu - Interactive Cultural Guide</p>
+    </header>
+
+    <div class="container">
+        <!-- MENU VIEW -->
+        <div id="menuView">
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="pap">Papiamentu</button>
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="es">Español</button>
+            </div>
+
+            <div class="intro-section" id="introSection">
+                <h2 id="introTitle">Bon Bini</h2>
+                <p id="introText">Selekshona un tema pa sinja mas tokante e musiko nan aki i nan historia.</p>
+            </div>
+
+            <div id="menuCardsContainer" class="menu-grid">
+                <!-- Cards generated by JavaScript -->
+            </div>
+        </div>
+
+        <!-- CONTENT VIEW -->
+        <div id="contentView">
+            <div class="language-selector">
+                <button class="lang-btn active" data-lang="pap">Papiamentu</button>
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="es">Español</button>
+            </div>
+
+            <div class="content-section" id="contentSection">
+                <!-- Content populated by JavaScript -->
+            </div>
+
+            <div class="navigation">
+                <button class="nav-btn back-to-menu" onclick="showMenu()">← Back to Menu</button>
+                <button class="nav-btn" id="prevBtn" onclick="navigateContent('prev')">← Previous</button>
+                <button class="nav-btn" id="nextBtn" onclick="navigateContent('next')">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>🏛️ Fundashon Sentro di Bario Soto | Cultural Heritage of Curaçao</p>
+        <p>© 2026 | Interactive Information System</p>
+    </footer>
+
+    <script>
+        const menuItems = [
+            { id: 'intro', icon: '📖', titlePap: 'Introdukshon', titleEn: 'Introduction', titleEs: 'Introducción' },
+            { id: 'yuyu', icon: '🎵', titlePap: 'Sr. Yuyu Djaoen', titleEn: 'Mr. Yuyu Djaoen', titleEs: 'Sr. Yuyu Djaoen' },
+            { id: 'henky', icon: '🎸', titlePap: 'Sr. Henky Djaoen', titleEn: 'Mr. Henky Djaoen', titleEs: 'Sr. Henky Djaoen' },
+            { id: 'didi', icon: '🎹', titlePap: 'Sr. Didi Ricardo', titleEn: 'Mr. Didi Ricardo', titleEs: 'Sr. Didi Ricardo' }
+        ];
+
+        const contentData = {
+            intro: {
+                pap: [
+                    { title: 'Komishon Organisador', category: 'Introdukshon', text: 'Komishon Organisador di: "Melodia di Memoria di Yuyu"' },
+                    { title: 'Introdukshon', category: 'Presentashon', text: 'E tabata promé músiko na tur toká. Didi ta un Pianista ku un tumbao uniko. Astrid Gregorio eks direktor di Thuiszorg Banda Bou semper a papia bon di dje. E tabata gusta su trabou, tin respét pa kolega i tur kliente.' }
+                ],
+                en: [
+                    { title: 'Organizing Committee', category: 'Introduction', text: 'Organizing Committee of: "Melody of Memory of Yuyu"' },
+                    { title: 'Introduction', category: 'Presentation', text: 'He was the first musician to play anywhere. Didi was a Pianist with a unique beat. Astrid Gregorio, former director of Thuiszorg Banda Bou, always spoke well of him. He loved his work, had respect for colleagues and all clients.' }
+                ],
+                es: [
+                    { title: 'Comité Organizador', category: 'Introducción', text: 'Comité Organizador de: "Melodía de Memoria de Yuyu"' },
+                    { title: 'Introducción', category: 'Presentación', text: 'Era el primer músico en tocar en cualquier lugar. Didi era un Pianista con un ritmo único. Astrid Gregorio, exdirector de Thuiszorg Banda Bou, siempre hablaba bien de él. Amaba su trabajo, tenía respeto por colegas y todos los clientes.' }
+                ]
+            },
+            yuyu: {
+                pap: [
+                    { title: 'Sr. Reynold Epifanio (Yuyu) Djaoen', category: 'Persona', text: 'Sr. Reynold Epifanio (sr. Yuyu) Djaoen, ta ruman di sr. Henky i sua di sr. Didi.' },
+                    { title: 'Fecha di Nasementu i Fayesimientu', category: 'Biografía', text: 'Sr. Yuyu, a nase: 6 yanuari 1956 i a fayesé: 10 sèptember 2020.' },
+                    { title: 'Oríhen i Karakter', category: 'Trasfondo', text: 'Yuyu tabata mucha di Rio Magdalena. Yuyu tabatn un karakter hopi streng, e tabata mas serio kompará ku Henky su ruman i e tabata un músiko ku no ke pa nada sali robes. E tabata hunga bala den Atomic den e ekipo di futból.' },
+                    { title: 'Karrera Musikal', category: 'Bandanan i Orkestanan', text: 'Yuyu a toka ku Sensashonal Combo na Banda Bou, huntu ku Son Martha, Ruben Scharbaai i Richinel (Babalu) Kirindongo. Despues, Yuyu a toka den Jay i su Orkesta kual tabata banda di Gran Yayo, den añanan 80. Despues ku e banda no tabata eksistí mas, Yuyu a toka den La Perfecta.' },
+                    { title: 'Lograshon i Kompoisishonnan', category: 'Legesha', text: 'Yuyu tabata un gran kompositor i un gran areglista ku un tumbao único. ± 97 komposishon i areglo. Hit tras di hit. Yuyu su speshalidat tabata, kue kualke piesa, areglé i hinké den un bachi nobo.' }
+                ],
+                en: [
+                    { title: 'Mr. Reynold Epifanio (Yuyu) Djaoen', category: 'Person', text: 'Mr. Reynold Epifanio (Mr. Yuyu) Djaoen, was the brother of Mr. Henky and uncle of Mr. Didi.' },
+                    { title: 'Birth and Death', category: 'Biography', text: 'Mr. Yuyu was born on January 6, 1956 and passed away on September 10, 2020.' },
+                    { title: 'Background and Character', category: 'Background', text: 'Yuyu was from Rio Magdalena. He had a very strong character and was more serious compared to his brother Henky. He was a musician who did not compromise on anything. He played ball with Atomic on the soccer team.' },
+                    { title: 'Musical Career', category: 'Bands and Orchestras', text: 'Yuyu played with Sensational Combo at Banda Bou, together with Son Martha, Ruben Scharbaai and Richinel (Babalu) Kirindongo. Later, Yuyu played in Jay and his Orchestra which was the Gran Yayo band in the 80s. After the band no longer existed, Yuyu played in La Perfecta.' },
+                    { title: 'Achievements and Compositions', category: 'Legacy', text: 'Yuyu was a great composer and a great arranger with a unique beat. Approximately 97 compositions and arrangements. Hit after hit. Yuyu\'s specialty was that any piece he arranged and incorporated into a new style would become a hit.' }
+                ],
+                es: [
+                    { title: 'Sr. Reynold Epifanio (Yuyu) Djaoen', category: 'Persona', text: 'Sr. Reynold Epifanio (Sr. Yuyu) Djaoen, era el hermano del Sr. Henky y tío del Sr. Didi.' },
+                    { title: 'Nacimiento y Muerte', category: 'Biografía', text: 'Sr. Yuyu nació el 6 de enero de 1956 y falleció el 10 de septiembre de 2020.' },
+                    { title: 'Trasfondo y Carácter', category: 'Trasfondo', text: 'Yuyu era de Río Magdalena. Tenía un carácter muy fuerte y era más serio en comparación con su hermano Henky. Era un músico que no hacía concesiones. Jugaba fútbol con Atomic.' },
+                    { title: 'Carrera Musical', category: 'Bandas y Orquestas', text: 'Yuyu tocó con Sensational Combo en Banda Bou, junto con Son Martha, Ruben Scharbaai y Richinel (Babalu) Kirindongo. Luego, Yuyu tocó en Jay y su Orquesta que era la banda Gran Yayo en los años 80. Después de que la banda dejó de existir, Yuyu tocó en La Perfecta.' },
+                    { title: 'Logros y Composiciones', category: 'Legado', text: 'Yuyu era un gran compositor y un gran arreglista con un ritmo único. Aproximadamente 97 composiciones y arreglos. Éxito tras éxito. La especialidad de Yuyu era que cualquier pieza que arreglaba e incorporaba en un nuevo estilo se convertía en un éxito.' }
+                ]
+            },
+            henky: {
+                pap: [
+                    { title: 'Sr. Frensel Eduardo Antonio (Henky) Djaoen', category: 'Persona', text: 'Sr. Frensel Eduardo Antonio (sr. Henky) Djaoen, ta ruman di sr. Yuyu, i sua di sr. Didi.' },
+                    { title: 'Fecha di Nasementu i Fayesimientu', category: 'Biografía', text: 'Sr. Henky a nase 13 òktober 1957 i, a fayesé 12 aprel 2021.' },
+                    { title: 'Oríhen i Personalidad', category: 'Trasfondo', text: 'Henky tabata mucha di Ri Malein. E tabata hunga bala den Atomic, i e tabata un gai ku semper tabata gusta hasi wega, hasi prét, i semper su kara tabatin un monsria. Henky tabata un hende mashá trankil.' },
+                    { title: 'Karrera Musikal', category: 'Instrument i Bandanan', text: 'Henky a toka den diferente banda: Típiko Nos Grandesa, Rizab, SO, La Perfecta huntu ku Gibi Djaoen. Otro músiko ku a toka huntu ku Henky tabata, Celso Pieter. Nan a toka na Boneiru i tambe na Hulanda. Henky tabata un perfeksionista riba Bas.' }
+                ],
+                en: [
+                    { title: 'Mr. Frensel Eduardo Antonio (Henky) Djaoen', category: 'Person', text: 'Mr. Frensel Eduardo Antonio (Mr. Henky) Djaoen, was the brother of Mr. Yuyu and uncle of Mr. Didi.' },
+                    { title: 'Birth and Death', category: 'Biography', text: 'Mr. Henky was born on October 13, 1957 and passed away on April 12, 2021.' },
+                    { title: 'Background and Personality', category: 'Background', text: 'Henky was from Ri Malein. He played ball with Atomic and was a guy who always liked to play, joke, and always had a smile on his face. Henky was a very peaceful person.' },
+                    { title: 'Musical Career', category: 'Instruments and Bands', text: 'Henky played in different bands: Typical Nos Grandesa, Rizab, SO, La Perfecta together with Gibi Djaoen. Another musician who played with Henky was Celso Pieter. They played in Bonaire and also in Holland. Henky was a perfectionist on the Bass.' }
+                ],
+                es: [
+                    { title: 'Sr. Frensel Eduardo Antonio (Henky) Djaoen', category: 'Persona', text: 'Sr. Frensel Eduardo Antonio (Sr. Henky) Djaoen, era el hermano del Sr. Yuyu y tío del Sr. Didi.' },
+                    { title: 'Nacimiento y Muerte', category: 'Biografía', text: 'Sr. Henky nació el 13 de octubre de 1957 y falleció el 12 de abril de 2021.' },
+                    { title: 'Trasfondo y Personalidad', category: 'Trasfondo', text: 'Henky era de Ri Malein. Jugaba fútbol con Atomic y era un chico al que siempre le gustaba jugar, bromear, y siempre tenía una sonrisa en su cara. Henky era una persona muy tranquila.' },
+                    { title: 'Carrera Musical', category: 'Instrumentos y Bandas', text: 'Henky tocó en diferentes bandas: Típico Nos Grandesa, Rizab, SO, La Perfecta junto con Gibi Djaoen. Otro músico que tocó con Henky fue Celso Pieter. Tocaron en Bonaire y también en Holanda. Henky era un perfeccionista en el Bajo.' }
+                ]
+            },
+            didi: {
+                pap: [
+                    { title: 'Sr. Wendel Juan (Didi) Ricardo', category: 'Persona', text: 'Sr. Wendel Juan (sr. Didi) Ricardo, ta sua di sr. Yuyu i di sr. Henky' },
+                    { title: 'Fecha di Nasementu i Fayesimientu', category: 'Biografía', text: 'Sr Didi a nase 1 desèmber 1957 i a fayesé 15 aprel, 2021' },
+                    { title: 'Oríhen i Familia', category: 'Trasfondo', text: 'Didi tabata di e bario Wespen. E kas di familia Ricardo na Wespen, tabata un fundeshi musikal. Kasi tur yu tabata mishi ku instrument of kanta. E tata di Didi ku ta Kino, tabata un kantante i tambe kitarista.' },
+                    { title: 'Karrera Musikal', category: 'Instrumentonan i Progresos', text: 'Promé instrument ku Didi tabata toka tabata kitara, e tabata un kitarista. Despues Didi a kambia di kitara bai piano, ora e la kuminsá melitá den e banda: La Cave. Despues Didi a pasa pa grupo NOS, despues di grupo NOS, Didi tabata parti di fundeshi di e Fuerza II.' }
+                ],
+                en: [
+                    { title: 'Mr. Wendel Juan (Didi) Ricardo', category: 'Person', text: 'Mr. Wendel Juan (Mr. Didi) Ricardo, was the nephew of Mr. Yuyu and Mr. Henky' },
+                    { title: 'Birth and Death', category: 'Biography', text: 'Mr. Didi was born on December 1, 1957 and passed away on April 15, 2021' },
+                    { title: 'Background and Family', category: 'Background', text: 'Didi was from the Wespen neighborhood. The Ricardo family house in Wespen was a musical family. Almost every child played an instrument or sang. Didi\'s father, Kino, was a singer and also a guitarist.' },
+                    { title: 'Musical Career', category: 'Instruments and Progress', text: 'The first instrument Didi played was the guitar, he was a guitarist. Later Didi changed from guitar to piano when he started performing in the band: La Cave. After that Didi moved to the group NOS, and after NOS, Didi became part of the founding of Fuerza II.' }
+                ],
+                es: [
+                    { title: 'Sr. Wendel Juan (Didi) Ricardo', category: 'Persona', text: 'Sr. Wendel Juan (Sr. Didi) Ricardo, era el sobrino del Sr. Yuyu y Sr. Henky' },
+                    { title: 'Nacimiento y Muerte', category: 'Biografía', text: 'Sr. Didi nació el 1 de diciembre de 1957 y falleció el 15 de abril de 2021' },
+                    { title: 'Trasfondo y Familia', category: 'Trasfondo', text: 'Didi era del barrio Wespen. La casa de la familia Ricardo en Wespen era una familia musical. Casi todos los niños tocaban un instrumento o cantaban. El padre de Didi, Kino, era un cantante y también un guitarrista.' },
+                    { title: 'Carrera Musical', category: 'Instrumentos y Progreso', text: 'El primer instrumento que tocaba Didi era la guitarra, era un guitarrista. Luego Didi cambió de guitarra a piano cuando comenzó a actuar en la banda: La Cave. Después de eso Didi se mudó al grupo NOS, y después de NOS, Didi se convirtió en parte de la fundación de Fuerza II.' }
+                ]
+            }
+        };
+
+        const introTexts = {
+            pap: { title: 'Bon Bini', text: 'Selekshona un tema pa sinja mas tokante e musiko nan aki i nan historia.' },
+            en: { title: 'Welcome', text: 'Select a topic to learn more about the musicians featured in this collection.' },
+            es: { title: 'Bienvenida', text: 'Selecciona un tema para obtener más información sobre los músicos destacados en esta colección.' }
+        };
+
+        let currentLang = 'pap';
+        let currentMenuId = null;
+        let currentContentIndex = 0;
+
+        function generateMenu() {
+            const container = document.getElementById('menuCardsContainer');
+            container.innerHTML = '';
+            menuItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'menu-card';
+                const title = currentLang === 'pap' ? item.titlePap : currentLang === 'en' ? item.titleEn : item.titleEs;
+                card.innerHTML = `<div class="menu-card-icon">${item.icon}</div><div class="menu-card-title">${title}</div>`;
+                card.onclick = () => showContent(item.id);
+                container.appendChild(card);
+            });
+        }
+
+        function showMenu() {
+            document.getElementById('menuView').style.display = 'block';
+            document.getElementById('contentView').classList.remove('show');
+            document.getElementById('contentView').style.display = 'none';
+            updateLanguageButtons();
+            window.scrollTo(0, 0);
+        }
+
+        function showContent(menuId) {
+            currentMenuId = menuId;
+            currentContentIndex = 0;
+            displayContent();
+            document.getElementById('menuView').style.display = 'none';
+            document.getElementById('contentView').style.display = 'block';
+            document.getElementById('contentView').classList.add('show');
+            updateLanguageButtons();
+            window.scrollTo(0, 0);
+        }
+
+        function displayContent() {
+            const content = contentData[currentMenuId][currentLang][currentContentIndex];
+            const section = document.getElementById('contentSection');
+            section.innerHTML = `
+                <div class="musician-label">${currentMenuId.toUpperCase()}</div>
+                <h2 class="section-title">${content.title}</h2>
+                <p class="section-category">${content.category}</p>
+                <div class="section-text"><p>${content.text}</p></div>
+            `;
+            updateNavigation();
+        }
+
+        function navigateContent(direction) {
+            const maxIndex = contentData[currentMenuId][currentLang].length - 1;
+            if (direction === 'prev' && currentContentIndex > 0) {
+                currentContentIndex--;
+            } else if (direction === 'next' && currentContentIndex < maxIndex) {
+                currentContentIndex++;
+            }
+            displayContent();
+            window.scrollTo(0, 0);
+        }
+
+        function updateNavigation() {
+            const maxIndex = contentData[currentMenuId][currentLang].length - 1;
+            document.getElementById('prevBtn').disabled = currentContentIndex === 0;
+            document.getElementById('nextBtn').disabled = currentContentIndex === maxIndex;
+        }
+
+        function updateLanguageButtons() {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.lang === currentLang);
+            });
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('lang-btn')) {
+                currentLang = e.target.dataset.lang;
+                updateLanguageButtons();
+                if (document.getElementById('contentView').style.display !== 'none') {
+                    displayContent();
+                } else {
+                    updateIntroText();
+                    generateMenu();
+                }
+            }
+        });
+
+        function updateIntroText() {
+            const intro = introTexts[currentLang];
+            document.getElementById('introTitle').textContent = intro.title;
+            document.getElementById('introText').textContent = intro.text;
+        }
+
+        window.addEventListener('load', () => {
+            generateMenu();
+            updateIntroText();
+        });
+    </script>
+</body>
+</html>
